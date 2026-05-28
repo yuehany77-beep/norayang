@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nora Yuehan Yang — Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#F5F2EC;
+    --ink:#1A1814;
+    --ink2:#4A4640;
+    --ink3:#8A8580;
+    --accent:#C84B2F;
+    --accent2:#2B5F8E;
+    --border:#D8D4CC;
+    --tag-bg:#EDE9E0;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 3rem;
+    background:rgba(245,242,236,0.92);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:0.5px solid var(--border);
+  }
+  .nav-logo{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.05em;color:var(--ink);text-decoration:none}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-size:13px;color:var(--ink2);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .hero-left{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:8rem 3rem 4rem 3rem;
+    border-right:0.5px solid var(--border);
+  }
+  .hero-eyebrow{
+    font-family:'DM Mono',monospace;font-size:11px;
+    letter-spacing:0.12em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:1.5rem;
+  }
+  .hero-name{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3rem,5vw,5rem);
+    line-height:1.05;font-weight:400;
+    color:var(--ink);margin-bottom:2rem;
+  }
+  .hero-name em{font-style:italic;color:var(--accent)}
+  .hero-bio{
+    font-size:15px;line-height:1.8;color:var(--ink2);
+    max-width:420px;margin-bottom:2.5rem;
+  }
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:3rem}
+  .tag{
+    font-size:11px;font-family:'DM Mono',monospace;
+    letter-spacing:0.08em;padding:5px 12px;border-radius:2px;
+    background:var(--tag-bg);color:var(--ink2);
+    border:0.5px solid var(--border);
+  }
+  .hero-contact{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+  .contact-link{
+    font-size:13px;color:var(--ink2);text-decoration:none;
+    border-bottom:1px solid var(--border);padding-bottom:2px;
+    transition:color 0.2s,border-color 0.2s;
+  }
+  .contact-link:hover{color:var(--accent);border-color:var(--accent)}
+
+  .hero-right{
+    display:flex;flex-direction:column;
+    justify-content:flex-end;
+    padding:8rem 0 0 0;
+    position:relative;overflow:hidden;
+  }
+  .hero-visual{
+    width:100%;height:100%;
+    display:flex;align-items:flex-end;justify-content:center;
+    padding:0 2rem;
+  }
+  .initials-block{
+    width:100%;aspect-ratio:1;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(8rem,15vw,16rem);
+    font-weight:700;color:var(--border);
+    line-height:1;user-select:none;
+    letter-spacing:-0.05em;
+    animation:fadeIn 1.2s ease both;
+  }
+  .scroll-hint{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+    font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+    color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-line{
+    width:1px;height:40px;background:var(--border);
+    animation:scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse{
+    0%,100%{opacity:0.3;transform:scaleY(0.5);transform-origin:top}
+    50%{opacity:1;transform:scaleY(1);transform-origin:top}
+  }
+
+  /* SECTIONS */
+  .section{padding:5rem 3rem}
+  .section-label{
+    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;
+    color:var(--ink3);text-transform:uppercase;
+    margin-bottom:3rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+  /* PROJECTS GRID */
+  .projects-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:1px;background:var(--border);
+    border:0.5px solid var(--border);
+  }
+  .project-card{
+    background:var(--cream);padding:2.5rem;
+    cursor:pointer;transition:background 0.25s;
+    position:relative;
+  }
+  .project-card:hover{background:#EDE9E0}
+  .project-card.featured{
+    grid-column:1/-1;
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:2rem;align-items:center;
+  }
+  .project-card.wide{grid-column:1/-1}
+
+  .proj-num{
+    font-family:'DM Mono',monospace;font-size:11px;
+    color:var(--ink3);letter-spacing:0.1em;margin-bottom:1rem;
+  }
+  .proj-type{
+    font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;
+  }
+  .proj-title{
+    font-family:'Playfair Display',serif;font-size:1.8rem;
+    font-weight:400;color:var(--ink);margin-bottom:0.75rem;line-height:1.2;
+  }
+  .proj-desc{font-size:13px;line-height:1.7;color:var(--ink2);margin-bottom:1.5rem}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .proj-tag{
+    font-size:10px;font-family:'DM Mono',monospace;
+    padding:3px 10px;border-radius:2px;
+    background:var(--tag-bg);color:var(--ink3);
+    border:0.5px solid var(--border);
+  }
+  .proj-arrow{
+    position:absolute;bottom:2.5rem;right:2.5rem;
+    font-size:20px;color:var(--border);
+    transition:color 0.2s,transform 0.2s;
+    line-height:1;
+  }
+  .project-card:hover .proj-arrow{color:var(--accent);transform:translate(4px,-4px)}
+
+  .proj-visual{
+    aspect-ratio:4/3;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:3rem;font-weight:700;
+    letter-spacing:-0.05em;overflow:hidden;
+    position:relative;flex-shrink:0;
+  }
+  .proj-visual span{
+    position:relative;z-index:1;
+    mix-blend-mode:overlay;opacity:0.25;
+    font-size:clamp(2rem,6vw,5rem);
+    line-height:1;
+  }
+  .v-navy{background:linear-gradient(135deg,#0D2B4A 0%,#163D66 100%)}
+  .v-blue{background:linear-gradient(135deg,#1A5276 0%,#2471A3 100%)}
+  .v-warm{background:linear-gradient(135deg,#C0855A 0%,#D4A96A 100%)}
+  .v-pink{background:linear-gradient(135deg,#8B2252 0%,#C84B6F 100%)}
+  .v-cobalt{background:linear-gradient(135deg,#1A237E 0%,#2339A8 100%)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .about-text h2{
+    font-family:'Playfair Display',serif;font-size:2.5rem;
+    font-weight:400;margin-bottom:1.5rem;line-height:1.2;
+  }
+  .about-text h2 em{font-style:italic;color:var(--accent)}
+  .about-text p{font-size:15px;line-height:1.8;color:var(--ink2);margin-bottom:1rem}
+  .skills-list{display:flex;flex-direction:column;gap:0.75rem}
+  .skill-item{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0.875rem 1.25rem;
+    border:0.5px solid var(--border);border-radius:2px;
+    transition:border-color 0.2s,background 0.2s;
+  }
+  .skill-item:hover{border-color:var(--accent);background:var(--tag-bg)}
+  .skill-name{font-size:13px;font-family:'DM Mono',monospace;color:var(--ink2)}
+  .skill-dots{display:flex;gap:5px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--border)}
+  .dot.on{background:var(--accent)}
+
+  /* CONTACT */
+  .contact-section{
+    padding:5rem 3rem;
+    border-top:0.5px solid var(--border);
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4rem;align-items:center;
+  }
+  .contact-big{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.5rem,4vw,4rem);font-weight:400;
+    line-height:1.1;
+  }
+  .contact-big em{font-style:italic;color:var(--accent)}
+  .contact-items{display:flex;flex-direction:column;gap:0}
+  .contact-item{
+    display:flex;align-items:center;gap:1rem;
+    padding:1.25rem 0;border-bottom:0.5px solid var(--border);
+  }
+  .contact-item:last-child{border-bottom:none}
+  .ci-label{
+    font-family:'DM Mono',monospace;font-size:10px;
+    letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--ink3);width:70px;flex-shrink:0;
+  }
+  .ci-val{font-size:14px;color:var(--ink2)}
+  .ci-val a{color:var(--ink2);text-decoration:none;transition:color 0.2s}
+  .ci-val a:hover{color:var(--accent)}
+  .ci-val.open{color:var(--accent)}
+
+  /* FOOTER */
+  footer{
+    padding:1.5rem 3rem;
+    border-top:0.5px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:0.5rem;
+  }
+  .footer-copy{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:0.05em}
+
+  /* ANIMATIONS */
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{animation:fadeIn 0.8s ease both}
+  .fade-in-1{animation-delay:0.1s}
+  .fade-in-2{animation-delay:0.25s}
+  .fade-in-3{animation-delay:0.4s}
+  .fade-in-4{animation-delay:0.55s}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .hero{grid-template-columns:1fr}
+    .hero-right{display:none}
+    .hero-left{padding:6rem 1.5rem 3rem}
+    .section{padding:3rem 1.5rem}
+    .projects-grid{grid-template-columns:1fr}
+    .project-card.featured{grid-template-columns:1fr}
+    .proj-visual{display:none}
+    .about-grid{grid-template-columns:1fr}
+    .contact-section{grid-template-columns:1fr;gap:2rem}
+    footer{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">NYH ✦ 2025</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-in fade-in-1">Aesthetic · Human-centered Designer</div>
+    <h1 class="hero-name fade-in fade-in-2">Nora<br><em>Yuehan</em><br>Yang</h1>
+    <p class="hero-bio fade-in fade-in-3">M.F.A. in Graphic Design &amp; Visual Experience. Bridging the gap between rationalism and sensibility — turning complex problems into precise, memorable visual experiences.</p>
+    <div class="hero-tags fade-in fade-in-4">
+      <span class="tag">Digital Product Design</span>
+      <span class="tag">Brand Design</span>
+      <span class="tag">UI / UX</span>
+      <span class="tag">Media Design</span>
+      <span class="tag">Design Thinking</span>
+    </div>
+    <div class="hero-contact fade-in fade-in-4">
+      <a class="contact-link" href="mailto:yuehany77@gmail.com">yuehany77@gmail.com</a>
+      <a class="contact-link" href="tel:+19127039211">+1 912 703 9211</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="initials-block">NY</div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="section-label">Selected Work</div>
+  <div class="projects-grid">
+
+    <!-- SafeLane -->
+    <div class="project-card featured">
+      <div>
+        <div class="proj-num">01</div>
+        <div class="proj-type">App Design · UI/UX</div>
+        <h2 class="proj-title">SafeLane</h2>
+        <p class="proj-desc">A comprehensive road safety companion app covering the full accident lifecycle — smart radar alerts before impact, one-tap emergency response during, and guided towing and insurance claims after. Designed for multilingual users with an integrated Talk Aid translation system.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Mobile App</span>
+          <span class="proj-tag">UX Research</span>
+          <span class="proj-tag">Safety Design</span>
+          <span class="proj-tag">Accessibility</span>
+        </div>
+      </div>
+      <div class="proj-visual v-navy"><span>SAFE<br>LANE</span></div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- i-PETS -->
+    <div class="project-card">
+      <div class="proj-num">02</div>
+      <div class="proj-type">App Design · UI/UX</div>
+      <h2 class="proj-title">i-PETS</h2>
+      <p class="proj-desc">Online pet healthcare platform bridging offline vet visits with digital consultation. Research-driven design covering symptom detection, telemedicine, medication reminders, and emergency first aid — informed by a 112-person survey and in-depth user interviews.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Mobile App</span>
+        <span class="proj-tag">UX Research</span>
+        <span class="proj-tag">Healthcare</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Tracescent -->
+    <div class="project-card">
+      <div class="proj-num">03</div>
+      <div class="proj-type">Web Design · Visual System</div>
+      <h2 class="proj-title">Tracescent</h2>
+      <p class="proj-desc">A rigorous archival notation system for professional perfumers — translating the ephemeral language of scent into a precise visual grammar of intensity, duration, and diffusion. Editorial web design with a warm, archival aesthetic.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Web Design</span>
+        <span class="proj-tag">Information Design</span>
+        <span class="proj-tag">Visual System</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Impact for a Cause -->
+    <div class="project-card">
+      <div class="proj-num">04</div>
+      <div class="proj-type">Brand · Advertising Campaign</div>
+      <h2 class="proj-title">Impact for a Cause</h2>
+      <p class="proj-desc">Aēsop × breast cancer awareness. A multi-channel advertising campaign connecting the brand's philosophy of mindful self-care with body awareness and early detection — social media, outdoor posters, podcast, and a dedicated website.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Campaign Design</span>
+        <span class="proj-tag">Brand Strategy</span>
+        <span class="proj-tag">Social Impact</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Math-Angle -->
+    <div class="project-card wide">
+      <div class="proj-num">05</div>
+      <div class="proj-type">Graphic Design · Information Design</div>
+      <h2 class="proj-title">Math-Angle</h2>
+      <p class="proj-desc">An educational poster and flashcard series translating introductory plane geometry into bold, Bauhaus-influenced visual language. Three primary colors encode angle types across posters, digital cards, and print coasters — making mathematics tangible and beautiful for beginners.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Poster Design</span>
+        <span class="proj-tag">Information Design</span>
+        <span class="proj-tag">Educational</span>
+        <span class="proj-tag">Print</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="border-top:0.5px solid var(--border)">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Science meets<br><em>sensibility</em></h2>
+      <p>I'm an aesthetic, human-centered designer with dual M.F.A.s in Graphic Design and Visual Experience — passionate about what happens at the intersection of rational systems and visual intuition.</p>
+      <p>From mobile app UX to editorial brand campaigns, I leverage diverse visual communication techniques to address real human needs with precision, empathy, and craft.</p>
+      <p>Currently based in Atlanta, GA.</p>
+    </div>
+    <div class="skills-list">
+      <div class="skill-item">
+        <span class="skill-name">Digital Product Design</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">UX Research</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Brand Design</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Information Design</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Design Thinking Workshop</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Media Design</span>
+        <div class="skill-dots">
+          <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <p class="contact-big">Let's make<br>something<br><em>beautiful</em><br>together.</p>
+  </div>
+  <div class="contact-items">
+    <div class="contact-item">
+      <span class="ci-label">Email</span>
+      <span class="ci-val"><a href="mailto:yuehany77@gmail.com">yuehany77@gmail.com</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Phone</span>
+      <span class="ci-val"><a href="tel:+19127039211">+1 912 703 9211</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Based in</span>
+      <span class="ci-val">Atlanta, GA</span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Status</span>
+      <span class="ci-val open">Open to opportunities ✦</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 Nora Yuehan Yang</span>
+  <span class="footer-copy">Graphic Design · Visual Experience · SCAD Atlanta</span>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-item, .about-text, .contact-big, .contact-items').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
